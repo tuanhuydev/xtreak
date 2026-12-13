@@ -26,7 +26,7 @@ import {
   MAX_TARGET_PER_DAY,
 } from '@/configs/constants';
 import { useCreateHabit, useUpdateHabit } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { useShellService } from '@/hooks/useShellService';
 import type { Habit } from '@/types/habit';
 import type { ToastService } from '@/types/shell';
@@ -51,7 +51,7 @@ export const HabitFormDialog = ({
   habit,
   onClose,
 }: HabitFormDialogProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const toast = useShellService<ToastService>('toast');
   const create = useCreateHabit();
   const update = useUpdateHabit();

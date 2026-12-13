@@ -2,7 +2,7 @@ import { Box, IconButton, SxProps, Typography } from '@mui/material';
 
 import { MOOD_COLORS, MoodFace, MOODS } from '@/components/MoodFace';
 import { SectionCard } from '@/components/SectionCard';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 
 interface MoodPickerProps {
   value: number | null;
@@ -10,7 +10,7 @@ interface MoodPickerProps {
 }
 
 export const MoodPicker = ({ value, onChange }: MoodPickerProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   return (
     <SectionCard title={t('today.mood')}>
       <Box role='radiogroup' aria-label={t('today.mood')} sx={RowSx}>

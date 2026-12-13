@@ -23,7 +23,7 @@ describe('habit storage wrapper', () => {
     initStorage('grant-1');
     getStorage(3);
     expect(forApp).toHaveBeenCalledWith(
-      'habit',
+      'xtreak',
       'grant-1',
       expect.objectContaining({
         schema: {

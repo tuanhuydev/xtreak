@@ -1,11 +1,11 @@
 import { Box, SxProps, Typography } from '@mui/material';
 
 import { DEFAULT_HABIT_COLOR } from '@/configs/constants';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 
 /** Key for the grid's cell states. */
 export const MonthLegend = () => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const items: Array<[string, SxProps]> = [
     ['month.legendDone', { bgcolor: DEFAULT_HABIT_COLOR }],
     [

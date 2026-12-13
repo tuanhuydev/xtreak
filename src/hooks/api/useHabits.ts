@@ -5,7 +5,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { DateRange, habitsApi } from '../../services/api';
+import { DateRange, xtreakApi } from '../../services/api';
 import type {
   HabitCheck,
   HabitInput,
@@ -39,7 +39,7 @@ export const useHabits = (includeArchived = false) => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [HABITS_KEY, { includeArchived }],
-    queryFn: () => habitsApi.list(apiClient!, includeArchived),
+    queryFn: () => xtreakApi.list(apiClient!, includeArchived),
     enabled: !!apiClient,
   });
 };
@@ -61,23 +61,23 @@ const useHabitMutation = <TVars, TData>(
 };
 
 export const useCreateHabit = () =>
-  useHabitMutation((api, data: HabitInput) => habitsApi.create(api, data));
+  useHabitMutation((api, data: HabitInput) => xtreakApi.create(api, data));
 
 export const useUpdateHabit = () =>
   useHabitMutation((api, { id, data }: { id: string; data: HabitInput }) =>
-    habitsApi.update(api, id, data)
+    xtreakApi.update(api, id, data)
   );
 
 export const useDeleteHabit = () =>
-  useHabitMutation((api, id: string) => habitsApi.remove(api, id));
+  useHabitMutation((api, id: string) => xtreakApi.remove(api, id));
 
 export const useArchiveHabit = () =>
   useHabitMutation((api, { id, archived }: { id: string; archived: boolean }) =>
-    habitsApi.archive(api, id, archived)
+    xtreakApi.archive(api, id, archived)
   );
 
 export const useReorderHabits = () =>
-  useHabitMutation((api, ids: string[]) => habitsApi.reorder(api, ids));
+  useHabitMutation((api, ids: string[]) => xtreakApi.reorder(api, ids));
 
 // ── checks and stats ─────────────────────────────────────────────────────
 
@@ -85,7 +85,7 @@ export const useChecks = (range: DateRange) => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [CHECKS_KEY, range.from, range.to],
-    queryFn: () => habitsApi.checks(apiClient!, range),
+    queryFn: () => xtreakApi.checks(apiClient!, range),
     enabled: !!apiClient,
   });
 };
@@ -94,7 +94,7 @@ export const useStats = (range: DateRange) => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [STATS_KEY, range.from, range.to],
-    queryFn: () => habitsApi.stats(apiClient!, range),
+    queryFn: () => xtreakApi.stats(apiClient!, range),
     enabled: !!apiClient,
   });
 };
@@ -116,7 +116,7 @@ export const useSetCheck = () => {
 
   return useMutation({
     mutationFn: ({ habitId, date, count }: SetCheckVars) =>
-      habitsApi.setCheck(apiClient!, habitId, date, count),
+      xtreakApi.setCheck(apiClient!, habitId, date, count),
     onMutate: async ({ habitId, date, count }) => {
       await queryClient.cancelQueries({ queryKey: [CHECKS_KEY] });
       const snapshot = queryClient.getQueriesData<HabitCheck[]>({
@@ -152,7 +152,7 @@ export const useReflection = (date: string) => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [REFLECTION_KEY, date],
-    queryFn: () => habitsApi.reflection(apiClient!, date),
+    queryFn: () => xtreakApi.reflection(apiClient!, date),
     enabled: !!apiClient,
     // The Today page owns its draft; don't refetch it from under the user.
     staleTime: Infinity,
@@ -163,7 +163,7 @@ export const useReflections = (range: DateRange) => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [REFLECTIONS_KEY, range.from, range.to],
-    queryFn: () => habitsApi.reflections(apiClient!, range),
+    queryFn: () => xtreakApi.reflections(apiClient!, range),
     enabled: !!apiClient,
   });
 };
@@ -174,7 +174,7 @@ export const useSaveReflection = () => {
   const onError = useErrorToast();
   return useMutation({
     mutationFn: ({ date, data }: { date: string; data: ReflectionInput }) =>
-      habitsApi.saveReflection(apiClient!, date, data),
+      xtreakApi.saveReflection(apiClient!, date, data),
     onSuccess: saved => {
       queryClient.setQueryData([REFLECTION_KEY, saved.date], saved);
       queryClient.invalidateQueries({ queryKey: [REFLECTIONS_KEY] });
@@ -189,7 +189,7 @@ export const useSettings = () => {
   const apiClient = useApiClient();
   return useQuery({
     queryKey: [SETTINGS_KEY],
-    queryFn: () => habitsApi.settings(apiClient!),
+    queryFn: () => xtreakApi.settings(apiClient!),
     enabled: !!apiClient,
   });
 };
@@ -200,7 +200,7 @@ export const useSaveSettings = () => {
   const onError = useErrorToast();
   return useMutation({
     mutationFn: (data: Partial<HabitSettings>) =>
-      habitsApi.saveSettings(apiClient!, data),
+      xtreakApi.saveSettings(apiClient!, data),
     onSuccess: saved => {
       queryClient.setQueryData([SETTINGS_KEY], saved);
       // "Today" and stats depend on the timezone.

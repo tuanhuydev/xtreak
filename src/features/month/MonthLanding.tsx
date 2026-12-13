@@ -14,7 +14,7 @@ import {
   useReflections,
   useStats,
 } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { useToday } from '@/hooks/useToday';
 import { activeHabits, indexChecks } from '@/utils/checks';
 import { monthDays, monthOf, monthRange } from '@/utils/date';
@@ -24,7 +24,7 @@ import { MonthLegend } from './components/MonthLegend';
 import { MonthPicker } from './components/MonthPicker';
 
 export const MonthLanding = () => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const today = useToday();
   const current = monthOf(today);
   const [picked, setPicked] = useState<string | null>(null);

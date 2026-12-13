@@ -3,7 +3,7 @@
   // including remoteEntry.js for mfex-shell. Build: `pnpm build`,
   // deploy: `npx wrangler deploy`.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "habit",
+  "name": "xtreak",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",

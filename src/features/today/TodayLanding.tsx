@@ -9,7 +9,7 @@ import {
 import { useMemo, useState } from 'react';
 
 import { useChecks, useHabits } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { useToday } from '@/hooks/useToday';
 import { activeHabits, indexChecks } from '@/utils/checks';
 import { isScheduledOn } from '@/utils/date';
@@ -23,7 +23,7 @@ import { NoteCard } from './components/NoteCard';
 import { SaveState, useReflectionDraft } from './useReflectionDraft';
 
 export const TodayLanding = () => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const today = useToday();
   const [picked, setPicked] = useState<string | null>(null);
   const date = picked ?? today;
@@ -113,7 +113,7 @@ export const TodayLanding = () => {
 };
 
 const SaveStatus = ({ state }: { state: SaveState }) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const text =
     state === 'saving' || state === 'pending'
       ? t('common.saving')

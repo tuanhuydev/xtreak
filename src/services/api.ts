@@ -24,7 +24,7 @@ export interface DateRange {
   to: string;
 }
 
-const BASE = `${AUTH_URL}/habits`;
+const BASE = `${AUTH_URL}/xtreak`;
 
 /** Every call goes through the shell's authenticated apiClient. */
 async function request<T>(
@@ -39,7 +39,7 @@ async function request<T>(
     body: body === undefined ? undefined : JSON.stringify(body),
   });
   if (!response.ok) {
-    let message = `${method} /habits${path} failed`;
+    let message = `${method} /xtreak${path} failed`;
     try {
       const data = await response.json();
       if (data?.message) {
@@ -59,24 +59,27 @@ async function request<T>(
 const rangeQuery = ({ from, to }: DateRange) =>
   `?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`;
 
-export const habitsApi = {
+export const xtreakApi = {
   list: (apiClient: ApiClient, includeArchived = false) =>
-    request<Habit[]>(apiClient, includeArchived ? '?includeArchived=true' : ''),
+    request<Habit[]>(
+      apiClient,
+      includeArchived ? '/habits?includeArchived=true' : '/habits'
+    ),
 
   create: (apiClient: ApiClient, data: HabitInput) =>
-    request<Habit>(apiClient, '', 'POST', data),
+    request<Habit>(apiClient, '/habits', 'POST', data),
 
   update: (apiClient: ApiClient, id: string, data: Partial<HabitInput>) =>
-    request<Habit>(apiClient, `/${id}`, 'PATCH', data),
+    request<Habit>(apiClient, `/habits/${id}`, 'PATCH', data),
 
   remove: (apiClient: ApiClient, id: string) =>
-    request<Habit>(apiClient, `/${id}`, 'DELETE'),
+    request<Habit>(apiClient, `/habits/${id}`, 'DELETE'),
 
   archive: (apiClient: ApiClient, id: string, archived: boolean) =>
-    request<Habit>(apiClient, `/${id}/archive`, 'PATCH', { archived }),
+    request<Habit>(apiClient, `/habits/${id}/archive`, 'PATCH', { archived }),
 
   reorder: (apiClient: ApiClient, ids: string[]) =>
-    request<Habit[]>(apiClient, '/reorder', 'PATCH', { ids }),
+    request<Habit[]>(apiClient, '/habits/reorder', 'PATCH', { ids }),
 
   /** A count of 0 removes the day's check. */
   setCheck: (
@@ -85,7 +88,7 @@ export const habitsApi = {
     date: string,
     count: number
   ) =>
-    request<HabitCheck>(apiClient, `/${habitId}/checks/${date}`, 'PUT', {
+    request<HabitCheck>(apiClient, `/habits/${habitId}/checks/${date}`, 'PUT', {
       count,
     }),
 

@@ -2,10 +2,10 @@ import { getShellService } from '../hooks/useShellService';
 import type { AppStorage, ShellStorageService } from '../types/shell';
 
 /**
- * h@bit's slice of the shell `mfex:storage` object. Low-value UI prefs only;
+ * xtreak's slice of the shell `mfex:storage` object. Low-value UI prefs only;
  * this is user-editable, so never derive auth/permission decisions from it.
  */
-export interface HabitPrefs {
+export interface XtreakPrefs {
   activeTab: number;
   showArchived: boolean;
 }
@@ -13,10 +13,10 @@ export interface HabitPrefs {
 /** Today, Month, Habits. */
 export const TAB_COUNT = 3;
 
-const DEFAULTS: HabitPrefs = { activeTab: 0, showArchived: false };
+const DEFAULTS: XtreakPrefs = { activeTab: 0, showArchived: false };
 
 let grant: string | undefined;
-let handle: AppStorage<HabitPrefs> | undefined;
+let handle: AppStorage<XtreakPrefs> | undefined;
 
 /** Called once with the grant the shell passes to <App storageGrant=... />. */
 export function initStorage(storageGrant: string | undefined): void {
@@ -27,15 +27,15 @@ export function initStorage(storageGrant: string | undefined): void {
 }
 
 /** In-memory stand-in for standalone runs or an older shell. */
-function memoryStorage(): AppStorage<HabitPrefs> {
+function memoryStorage(): AppStorage<XtreakPrefs> {
   let state = { ...DEFAULTS };
-  const listeners = new Set<(s: HabitPrefs) => void>();
+  const listeners = new Set<(s: XtreakPrefs) => void>();
   const emit = () => listeners.forEach(cb => cb({ ...state }));
   return {
-    get: ((key?: keyof HabitPrefs) =>
+    get: ((key?: keyof XtreakPrefs) =>
       key === undefined
         ? { ...state }
-        : state[key]) as AppStorage<HabitPrefs>['get'],
+        : state[key]) as AppStorage<XtreakPrefs>['get'],
     set: (key, value) => {
       state = { ...state, [key]: value };
       emit();
@@ -61,7 +61,7 @@ function memoryStorage(): AppStorage<HabitPrefs> {
   };
 }
 
-export function getStorage(tabCount = TAB_COUNT): AppStorage<HabitPrefs> {
+export function getStorage(tabCount = TAB_COUNT): AppStorage<XtreakPrefs> {
   if (handle) return handle;
   const registry =
     typeof window === 'undefined' ? undefined : window.__SHELL_SERVICES__;
@@ -71,7 +71,7 @@ export function getStorage(tabCount = TAB_COUNT): AppStorage<HabitPrefs> {
       : null;
   handle =
     service && grant
-      ? service.forApp<HabitPrefs>('habit', grant, {
+      ? service.forApp<XtreakPrefs>('xtreak', grant, {
           schema: {
             activeTab: { type: 'int', min: 0, max: tabCount - 1 },
             showArchived: { type: 'bool' },
