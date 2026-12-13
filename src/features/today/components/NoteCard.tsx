@@ -2,7 +2,7 @@ import { Box, InputBase, SxProps, TextField } from '@mui/material';
 import { Quote } from 'lucide-react';
 
 import { SectionCard } from '@/components/SectionCard';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 
 interface NoteCardProps {
   note: string;
@@ -17,7 +17,7 @@ export const NoteCard = ({
   onNoteChange,
   onQuoteChange,
 }: NoteCardProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   return (
     <>
       <SectionCard title={t('today.note')}>

@@ -65,7 +65,7 @@ export interface AppStorage<T> {
 
 export interface ShellStorageService {
   forApp<T extends object>(
-    appId: 'habit',
+    appId: 'xtreak',
     grant: string,
     opts: {
       schema: { [K in keyof T]: FieldSchema };
@@ -77,7 +77,7 @@ export interface ShellStorageService {
 
 /**
  * Shell colour mode service (`colorMode`, see mfex-shell
- * src/services/colorModeService.ts). The shell owns light/dark; h@bit follows.
+ * src/services/colorModeService.ts). The shell owns light/dark; xtreak follows.
  */
 export type ColorMode = 'light' | 'dark';
 export type ColorModePreference = 'system' | ColorMode;

@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 
 async function start() {
-  // Standalone dev only: `?mock` fakes the shell and the /habits API.
+  // Standalone dev only: `?mock` fakes the shell and the /xtreak API.
   if (
     process.env.NODE_ENV !== 'production' &&
     new URLSearchParams(window.location.search).has('mock')

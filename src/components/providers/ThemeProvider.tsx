@@ -8,7 +8,7 @@ import React, {
   useSyncExternalStore,
 } from 'react';
 
-import { habitDarkTheme, habitTheme } from '@/configs/theme';
+import { xtreakDarkTheme, xtreakTheme } from '@/configs/theme';
 import type { ColorMode, ColorModeService } from '@/types/shell';
 
 interface ThemeContextType {
@@ -59,7 +59,7 @@ const getServerMode = (): ColorMode => 'light';
 
 /**
  * Follows the shell's colour mode (the `colorMode` shell service) live, so
- * h@bit switches with the shell's account-menu toggle without a reload.
+ * xtreak switches with the shell's account-menu toggle without a reload.
  * Standalone it follows prefers-color-scheme.
  */
 export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
@@ -79,7 +79,7 @@ export const ThemeProvider: React.FC<{ children: ReactNode }> = ({
 
   return (
     <ThemeContext.Provider value={value}>
-      <MuiThemeProvider theme={isDarkMode ? habitDarkTheme : habitTheme}>
+      <MuiThemeProvider theme={isDarkMode ? xtreakDarkTheme : xtreakTheme}>
         {children}
       </MuiThemeProvider>
     </ThemeContext.Provider>

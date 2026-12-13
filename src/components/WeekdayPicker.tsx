@@ -1,7 +1,7 @@
 import { Chip, Stack } from '@mui/material';
 
 import { WEEKDAY_KEYS, WEEKDAY_ORDER } from '@/configs/constants';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 
 interface WeekdayPickerProps {
   /** JS weekdays (0 = Sunday). Empty = every day. */
@@ -15,7 +15,7 @@ export const WeekdayPicker = ({
   onChange,
   ariaLabel,
 }: WeekdayPickerProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const everyDay = value.length === 0 || value.length === 7;
 
   const toggle = (day: number) => {

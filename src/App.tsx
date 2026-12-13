@@ -1,8 +1,8 @@
 import { Alert, Box, Paper, SxProps } from '@mui/material';
 import React, { useState } from 'react';
 
-import { HabitHeader, SettingsButton } from './components/layout/HabitHeader';
 import { PageTabs } from './components/layout/PageTabs';
+import { XtreakHeader, SettingsButton } from './components/layout/XtreakHeader';
 import { TabContainer } from './components/PageContainer';
 import { QueryProvider } from './components/providers/QueryProvider';
 import { ThemeProvider } from './components/providers/ThemeProvider';
@@ -10,7 +10,7 @@ import { HabitsLanding } from './features/habits/HabitsLanding';
 import { MonthLanding } from './features/month/MonthLanding';
 import { SettingsDialog } from './features/settings/SettingsDialog';
 import { TodayLanding } from './features/today/TodayLanding';
-import { useHabitTranslation } from './hooks/useI18n';
+import { useXtreakTranslation } from './hooks/useI18n';
 import { useLogoutListener } from './hooks/useLogoutListener';
 import { useSyncTimezone } from './hooks/useSyncTimezone';
 import { getStorage, initStorage } from './utils/storage';
@@ -21,7 +21,7 @@ const TAB_IDS = ['today', 'month', 'habits'] as const;
 const readStoredTab = () => getStorage(TAB_IDS.length).get('activeTab');
 
 interface AppProps {
-  /** Capability the shell issues for h@bit's storage slice. */
+  /** Capability the shell issues for xtreak's storage slice. */
   storageGrant?: string;
   /** Appbar element the shell lends the mounted app. */
   appBarSlot?: HTMLElement | null;
@@ -31,7 +31,7 @@ const hasShell = () =>
   typeof window !== 'undefined' && !!window.__SHELL_SERVICES__;
 
 const Content: React.FC<Pick<AppProps, 'appBarSlot'>> = ({ appBarSlot }) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   useLogoutListener();
   useSyncTimezone();
   const [activeTab, setActiveTab] = useState<number>(readStoredTab);
@@ -58,16 +58,16 @@ const Content: React.FC<Pick<AppProps, 'appBarSlot'>> = ({ appBarSlot }) => {
   return (
     <Box sx={RootSx}>
       <Box component='h1' sx={visuallyHidden}>
-        h@bit
+        xtreak
       </Box>
-      <HabitHeader slot={appBarSlot} onOpenSettings={openSettings} />
+      <XtreakHeader slot={appBarSlot} onOpenSettings={openSettings} />
       {!hasShell() && <Alert severity='info'>{t('common.noShell')}</Alert>}
       <Paper variant='outlined' sx={ContentCardSx}>
         <PageTabs
           tabs={tabs}
           value={activeTab}
           onChange={handleChange}
-          ariaLabel='h@bit'
+          ariaLabel='xtreak'
           end={
             appBarSlot ? undefined : (
               <SettingsButton

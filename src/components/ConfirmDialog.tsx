@@ -7,7 +7,7 @@ import {
   DialogTitle,
 } from '@mui/material';
 
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -28,7 +28,7 @@ export const ConfirmDialog = ({
   onConfirm,
   onClose,
 }: ConfirmDialogProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   return (
     <Dialog open={open} onClose={onClose} maxWidth='xs' fullWidth>
       <DialogTitle>{title}</DialogTitle>

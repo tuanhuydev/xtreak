@@ -2,7 +2,7 @@ import { Box, Checkbox, InputBase, SxProps } from '@mui/material';
 import { Square, SquareCheck } from 'lucide-react';
 
 import { SectionCard } from '@/components/SectionCard';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import type { ReflectionGoal } from '@/types/habit';
 
 interface GoalsCardProps {
@@ -11,7 +11,7 @@ interface GoalsCardProps {
 }
 
 export const GoalsCard = ({ goals, onChange }: GoalsCardProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const set = (index: number, patch: Partial<ReflectionGoal>) =>
     onChange(goals.map((g, i) => (i === index ? { ...g, ...patch } : g)));
 

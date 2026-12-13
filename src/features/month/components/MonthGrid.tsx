@@ -5,7 +5,7 @@ import { Flame } from 'lucide-react';
 import { MOOD_COLORS, MoodFace } from '@/components/MoodFace';
 import { DEFAULT_HABIT_COLOR, WEEKDAY_KEYS } from '@/configs/constants';
 import { useSetCheck } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import type { Habit, HabitStats } from '@/types/habit';
 import { checkKey, CheckIndex, isDone, nextCount } from '@/utils/checks';
 import { dayOfWeek, formatDate, isScheduledOn } from '@/utils/date';
@@ -30,7 +30,7 @@ export const MonthGrid = ({
   stats,
   moods,
 }: MonthGridProps) => {
-  const { t, locale } = useHabitTranslation();
+  const { t, locale } = useXtreakTranslation();
   const setCheck = useSetCheck();
   const columns = `180px repeat(${days.length}, ${CELL}px) 60px 48px`;
 

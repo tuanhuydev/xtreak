@@ -16,7 +16,7 @@ pnpm test         # Vitest over src/**/*.test.ts (pure logic only)
 ```
 
 Standalone dev: `http://localhost:2003/?mock` fakes the shell and the
-`/habits` API in memory (`src/dev/mockShell.ts`); `?mock=seed` adds sample
+`/xtreak` API in memory (`src/dev/mockShell.ts`); `?mock=seed` adds sample
 habits. Without `?mock` and without the shell, no data loads.
 
 ## Environment
@@ -37,32 +37,32 @@ pnpm 12 fails the install (`ERR_PNPM_IGNORED_BUILDS`) without them.
 
 ## Architecture
 
-**h@bit is a Module Federation micro-frontend** (`name: 'habit'`) mounted by
-mfex-shell at `dashboard/habit/*`. It exposes `./App` via `remoteEntry.js`.
+**xtreak is a Module Federation micro-frontend** (`name: 'xtreak'`, formerly h@bit) mounted by
+mfex-shell at `dashboard/xtreak/*` (`dashboard/habit/*` redirects there). It exposes `./App` via `remoteEntry.js`.
 `src/index.tsx` → async `bootstrap.tsx` runs it standalone.
 
 `App` takes two props from the shell:
-- `storageGrant` — capability for h@bit's slice of shell storage (`utils/storage.ts`, UI prefs only).
+- `storageGrant` — capability for xtreak's slice of shell storage (`utils/storage.ts`, UI prefs only).
 - `appBarSlot` — appbar element; the settings button is portalled into it. Without it the button sits at the end of the tab bar.
 
 ### Shell services (`window.__SHELL_SERVICES__`)
 
 - `apiClient` — every request goes through `apiClient.request(...)` in `src/services/api.ts`. Never call `fetch`. Queries are `enabled: !!apiClient`.
-- `i18n` — h@bit registers its `habit` namespace (`hooks/useI18n.ts`, English + Vietnamese). Use `useHabitTranslation()`; `t(key, { name })` fills `{name}` placeholders. Add every string to both locales. Without the shell it falls back to the bundled English.
+- `i18n` — xtreak registers its `xtreak` namespace (`hooks/useI18n.ts`, English + Vietnamese). Use `useXtreakTranslation()`; `t(key, { name })` fills `{name}` placeholders. Add every string to both locales. Without the shell it falls back to the bundled English.
 - `toast` — mutation errors and confirmations.
 - `colorMode` — `ThemeProvider` follows the shell's light/dark.
 - `storage` — see `storageGrant`.
 
-### API contract (mfex-api `/habits`)
+### API contract (mfex-api `/xtreak`)
 
 Dates are `YYYY-MM-DD` in the user's timezone; weekdays are JS (`0` = Sunday). An empty `daysOfWeek` means every day.
 
-- `GET /habits?includeArchived=true`, `POST`, `PATCH /:id`, `DELETE /:id`
-- `PATCH /habits/:id/archive {archived}`, `PATCH /habits/reorder {ids}`
-- `PUT /habits/:id/checks/:date {count}` (0 removes), `GET /habits/checks?from&to`
-- `GET /habits/stats?from&to` → `{habitId, currentStreak, bestStreak, scheduled, completed, completionRate}[]`
-- `GET/PUT /habits/reflections/:date`, `GET /habits/reflections?from&to`
-- `GET/PUT /habits/settings` `{timezone, reflectionReminder{enabled,time}}`
+- `GET /xtreak/habits?includeArchived=true`, `POST /xtreak/habits`, `PATCH /xtreak/habits/:id`, `DELETE /xtreak/habits/:id`
+- `PATCH /xtreak/habits/:id/archive {archived}`, `PATCH /xtreak/habits/reorder {ids}`
+- `PUT /xtreak/habits/:id/checks/:date {count}` (0 removes), `GET /xtreak/checks?from&to`
+- `GET /xtreak/stats?from&to` → `{habitId, currentStreak, bestStreak, scheduled, completed, completionRate}[]`
+- `GET/PUT /xtreak/reflections/:date`, `GET /xtreak/reflections?from&to`
+- `GET/PUT /xtreak/settings` `{timezone, reflectionReminder{enabled,time}}`
 
 Types live in `src/types/habit.ts`; query hooks in `src/hooks/api/useHabits.ts`.
 
@@ -90,6 +90,6 @@ Don't add shared packages without coordinating with mfex-shell.
 
 ## Workflow
 
-Tickets live in the mfex-api tracker, project **Habit** (`6b1ad1884e20535ffc80ce16`).
-Branches: `feature/HABIT-<taskId>-<title>` (or `fix/...`); commit scope is the
-ticket id, e.g. `feat(HABIT-<taskId>): ...`.
+Tickets live in the mfex-api tracker, project **Xtreak** (`692418eb78a1c7be83c4e9f5`).
+Branches: `feature/XTREAK-<taskId>-<title>` (or `fix/...`); commit scope is the
+ticket id, e.g. `feat(XTREAK-<taskId>): ...`.

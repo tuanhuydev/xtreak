@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { useShellService } from './useShellService';
 
-export const NAMESPACE = 'habit';
+export const NAMESPACE = 'xtreak';
 
-// h@bit strings, registered into the shell's i18n as the `habit` namespace.
+// xtreak strings, registered into the shell's i18n as the `xtreak` namespace.
 // `{name}` placeholders are filled by `t(key, { name })`.
-export const habitTranslations = {
+export const xtreakTranslations = {
   en: {
     common: {
       save: 'Save',
@@ -106,7 +106,7 @@ export const habitTranslations = {
       },
     },
     settings: {
-      title: 'h@bit settings',
+      title: 'xtreak settings',
       timezone: 'Timezone',
       timezoneHint:
         'Decides when your day starts and when reminders fire. Set from this device on first use.',
@@ -225,7 +225,7 @@ export const habitTranslations = {
       },
     },
     settings: {
-      title: 'Cài đặt h@bit',
+      title: 'Cài đặt xtreak',
       timezone: 'Múi giờ',
       timezoneHint:
         'Quyết định khi nào một ngày bắt đầu và giờ nhắc nhở. Lấy từ thiết bị này ở lần dùng đầu.',
@@ -272,7 +272,7 @@ export const interpolate = (text: string, vars?: TranslateVars) =>
     : text;
 
 /**
- * Registers the `habit` namespace in the shell's i18n instance.
+ * Registers the `xtreak` namespace in the shell's i18n instance.
  * Returns true when translations are ready.
  */
 export function useI18n() {
@@ -293,13 +293,13 @@ export function useI18n() {
       ) => void;
     };
     if (typeof registerNamespace === 'function') {
-      registerNamespace.call(i18nInstance, NAMESPACE, habitTranslations);
+      registerNamespace.call(i18nInstance, NAMESPACE, xtreakTranslations);
       setIsReady(true);
       return;
     }
 
     // Older shell: add the bundle to each language directly.
-    Object.entries(habitTranslations).forEach(([lang, translations]) => {
+    Object.entries(xtreakTranslations).forEach(([lang, translations]) => {
       if (!i18nInstance.hasResourceBundle(lang, NAMESPACE)) {
         i18nInstance.addResourceBundle(lang, NAMESPACE, translations, true);
       }
@@ -311,11 +311,11 @@ export function useI18n() {
 }
 
 /**
- * Translation hook scoped to the `habit` namespace. Use this instead of
+ * Translation hook scoped to the `xtreak` namespace. Use this instead of
  * react-i18next's useTranslation. Without the shell it reads the bundled
  * English strings.
  */
-export function useHabitTranslation() {
+export function useXtreakTranslation() {
   const { i18nInstance, isReady } = useI18n();
   const [, forceUpdate] = useState({});
 
@@ -339,7 +339,7 @@ export function useHabitTranslation() {
           ? i18nInstance.t(`${NAMESPACE}:${key}`, {
               interpolation: { escapeValue: false },
             })
-          : (lookup(habitTranslations.en, key) ?? key);
+          : (lookup(xtreakTranslations.en, key) ?? key);
       return interpolate(text, vars);
     },
     // `language` makes `t` change identity on a language switch.

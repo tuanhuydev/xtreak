@@ -1,5 +1,5 @@
 /**
- * mfex-api `/habits` contract. Dates are calendar days `YYYY-MM-DD` in the
+ * mfex-api `/xtreak` contract. Dates are calendar days `YYYY-MM-DD` in the
  * user's timezone; weekdays follow JS (0 = Sunday … 6 = Saturday).
  */
 

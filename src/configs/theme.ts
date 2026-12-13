@@ -30,7 +30,7 @@ export const tabularNums = { fontVariantNumeric: 'tabular-nums' } as const;
 export const TOUCH = '@media (max-width: 899.95px)';
 export const PHONE = '@media (max-width: 599.95px)';
 
-const createHabitTheme = (mode: 'light' | 'dark'): Theme => {
+const createXtreakTheme = (mode: 'light' | 'dark'): Theme => {
   const isLight = mode === 'light';
   const divider = isLight ? neutral[200] : '#2B3C47';
 
@@ -250,7 +250,7 @@ const createHabitTheme = (mode: 'light' | 'dark'): Theme => {
   });
 };
 
-export const habitTheme = createHabitTheme('light');
-export const habitDarkTheme = createHabitTheme('dark');
+export const xtreakTheme = createXtreakTheme('light');
+export const xtreakDarkTheme = createXtreakTheme('dark');
 
-export default habitTheme;
+export default xtreakTheme;

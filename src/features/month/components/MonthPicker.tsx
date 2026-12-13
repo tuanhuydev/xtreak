@@ -1,7 +1,7 @@
 import { Box, Button, IconButton, Typography } from '@mui/material';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { addMonths, formatDate } from '@/utils/date';
 
 interface MonthPickerProps {
@@ -12,7 +12,7 @@ interface MonthPickerProps {
 }
 
 export const MonthPicker = ({ month, current, onChange }: MonthPickerProps) => {
-  const { t, locale } = useHabitTranslation();
+  const { t, locale } = useXtreakTranslation();
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
       <IconButton

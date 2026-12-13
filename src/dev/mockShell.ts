@@ -1,5 +1,5 @@
 /**
- * Dev-only stand-in for mfex-shell: an in-memory `/habits` backend plus
+ * Dev-only stand-in for mfex-shell: an in-memory `/xtreak` backend plus
  * console toasts. Loaded by bootstrap.tsx in standalone dev with `?mock`
  * (http://localhost:2003/?mock, or ?mock=seed for sample habits). Never part
  * of the federated `./App`.
@@ -31,7 +31,11 @@ const json = (body: unknown, status = 200) =>
   });
 
 const handle = (method: string, url: URL, body: Record<string, unknown>) => {
-  const path = url.pathname.replace(/^\/habits/, '');
+  // /xtreak/habits[/...] maps onto the CRUD paths below; /xtreak/{checks,stats,
+  // reflections,settings} keep their own.
+  const path = url.pathname
+    .replace(/^\/xtreak/, '')
+    .replace(/^\/habits(?=\/|$)/, '');
   const from = url.searchParams.get('from') ?? '';
   const to = url.searchParams.get('to') ?? '';
   let m: RegExpMatchArray | null;

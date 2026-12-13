@@ -4,7 +4,7 @@ import type { Theme } from '@mui/material/styles';
 import { SectionCard } from '@/components/SectionCard';
 import { DEFAULT_HABIT_COLOR } from '@/configs/constants';
 import { useSetCheck } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import type { Habit } from '@/types/habit';
 import { checkKey, CheckIndex, isDone, nextCount } from '@/utils/checks';
 
@@ -22,7 +22,7 @@ export const HabitTicks = ({
   checks,
   disabled,
 }: HabitTicksProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const setCheck = useSetCheck();
 
   return (

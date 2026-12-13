@@ -1,7 +1,7 @@
 import { Box, Button, IconButton, SxProps, Typography } from '@mui/material';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { addDays, formatDate } from '@/utils/date';
 
 interface DateSwitcherProps {
@@ -18,7 +18,7 @@ export const DateSwitcher = ({
   onChange,
   status,
 }: DateSwitcherProps) => {
-  const { t, locale } = useHabitTranslation();
+  const { t, locale } = useXtreakTranslation();
   return (
     <Box sx={RowSx}>
       <IconButton

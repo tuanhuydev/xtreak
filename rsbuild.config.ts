@@ -42,10 +42,10 @@ export default defineConfig({
     cleanDistPath: true,
   },
 
-  // Module Federation: mfex-shell loads `habit/App` from remoteEntry.js.
+  // Module Federation: mfex-shell loads `xtreak/App` from remoteEntry.js.
   moduleFederation: {
     options: {
-      name: 'habit',
+      name: 'xtreak',
       filename: 'remoteEntry.js',
       exposes: {
         './App': './src/App.tsx',

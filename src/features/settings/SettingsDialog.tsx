@@ -18,7 +18,7 @@ import { useEffect, useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import { useSaveSettings, useSettings } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { useShellService } from '@/hooks/useShellService';
 import type { ToastService } from '@/types/shell';
 import { browserTimeZone } from '@/utils/date';
@@ -37,7 +37,7 @@ interface SettingsDialogProps {
 }
 
 export const SettingsDialog = ({ open, onClose }: SettingsDialogProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const toast = useShellService<ToastService>('toast');
   const { data: settings } = useSettings();
   const save = useSaveSettings();

@@ -22,7 +22,7 @@ import {
   WEEKDAY_KEYS,
   WEEKDAY_ORDER,
 } from '@/configs/constants';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import type { Habit } from '@/types/habit';
 
 interface HabitRowProps {
@@ -44,7 +44,7 @@ export const HabitRow = ({
   onArchive,
   onDelete,
 }: HabitRowProps) => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const archived = !!habit.archivedAt;
   const days = habit.schedule.daysOfWeek;
   const daysLabel =

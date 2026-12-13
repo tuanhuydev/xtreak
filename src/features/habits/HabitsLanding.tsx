@@ -19,7 +19,7 @@ import {
   useHabits,
   useReorderHabits,
 } from '@/hooks/api/useHabits';
-import { useHabitTranslation } from '@/hooks/useI18n';
+import { useXtreakTranslation } from '@/hooks/useI18n';
 import { useShellService } from '@/hooks/useShellService';
 import type { Habit } from '@/types/habit';
 import type { ToastService } from '@/types/shell';
@@ -30,7 +30,7 @@ import { HabitFormDialog } from './components/HabitFormDialog';
 import { HabitRow } from './components/HabitRow';
 
 export const HabitsLanding = () => {
-  const { t } = useHabitTranslation();
+  const { t } = useXtreakTranslation();
   const toast = useShellService<ToastService>('toast');
   const [showArchived, setShowArchived] = useState(
     () => getStorage().get('showArchived') ?? false
