@@ -5,3 +5,6 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
   workerd: true
+
+overrides:
+  ws@>=8 <8.23.4: ^8.23.4
